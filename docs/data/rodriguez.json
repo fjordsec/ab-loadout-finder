@@ -1,0 +1,325 @@
+{
+  "vendor": "Rodriguez",
+  "businessman_id": 101,
+  "token_currency_id": 403050005,
+  "token_currency_name": "Season Token",
+  "token_exchanges": [
+    {
+      "item_id": 408130001,
+      "name": "Battleforged Badge",
+      "tokens": 1800,
+      "fallback_price": 12441
+    },
+    {
+      "item_id": 408130012,
+      "name": "Immaculate Carabiner",
+      "tokens": 600,
+      "fallback_price": 4441
+    },
+    {
+      "item_id": 408130019,
+      "name": "Torn Photo",
+      "tokens": 1750,
+      "fallback_price": 15861
+    },
+    {
+      "item_id": 408130002,
+      "name": "Pocket Knife",
+      "tokens": 180,
+      "fallback_price": 4862
+    },
+    {
+      "item_id": 408130013,
+      "name": "Hand-Drawn Map",
+      "tokens": 1050,
+      "fallback_price": 90872
+    },
+    {
+      "item_id": 408130004,
+      "name": "Handmade Gold",
+      "tokens": 550,
+      "fallback_price": 51158
+    }
+  ],
+  "weapons": {
+    "101020020": {
+      "preset_id": 801022201,
+      "name": "AUG9 Submachine Gun",
+      "currency": "token",
+      "cost": 2305,
+      "default_parts": [
+        201030120,
+        201050168
+      ],
+      "is_launcher": false
+    },
+    "101070002": {
+      "preset_id": 801070201,
+      "name": "T11 High Velocity Grenade Launcher",
+      "currency": "koen",
+      "cost": 54045,
+      "default_parts": [
+        201050173,
+        201030680,
+        201030215,
+        201070273,
+        201130003
+      ],
+      "is_launcher": true
+    },
+    "101070001": {
+      "preset_id": 801070101,
+      "name": "RPG-7 Bazooka",
+      "currency": "koen",
+      "cost": 38698,
+      "default_parts": [
+        201030679,
+        201030678
+      ],
+      "is_launcher": true
+    },
+    "101010033": {
+      "preset_id": 801013301,
+      "name": "SCAR-HAMR Assault Rifle",
+      "currency": "token",
+      "cost": 4296,
+      "default_parts": [
+        201100071,
+        201040573,
+        201030661,
+        201050187,
+        201110108,
+        201030683,
+        201150024,
+        201020051
+      ],
+      "is_launcher": false
+    },
+    "101060008": {
+      "preset_id": 801060801,
+      "name": "Daydream KS23 Shotgun",
+      "currency": "koen",
+      "cost": 32473,
+      "default_parts": [
+        201110099,
+        201050177,
+        201080142,
+        201040561
+      ],
+      "is_launcher": false
+    },
+    "101090001": {
+      "preset_id": 801090101,
+      "name": "Tactical Composite Crossbow",
+      "currency": "koen",
+      "cost": 46275,
+      "default_parts": [
+        201030317,
+        201050194
+      ],
+      "is_launcher": false
+    },
+    "101020023": {
+      "preset_id": 801022501,
+      "name": "JS9 Suppressed Submachine Gun",
+      "currency": "token",
+      "cost": 2642,
+      "default_parts": [
+        201040423,
+        201080167,
+        201050207,
+        201030690
+      ],
+      "is_launcher": false
+    },
+    "101060010": {
+      "preset_id": 801061001,
+      "name": "Lancaster Four-Barrel Shotgun",
+      "currency": "token",
+      "cost": 1670,
+      "default_parts": [
+        201080169,
+        201040602
+      ],
+      "is_launcher": false
+    }
+  },
+  "items": {
+    "202030008": {
+      "currency": "token",
+      "cost": 42
+    },
+    "202050011": {
+      "currency": "token",
+      "cost": 41
+    },
+    "301060047": {
+      "currency": "token",
+      "cost": 3250
+    },
+    "201110086": {
+      "currency": "token",
+      "cost": 330
+    },
+    "201070320": {
+      "currency": "token",
+      "cost": 800
+    },
+    "201030120": {
+      "currency": "token",
+      "cost": 692
+    },
+    "201050168": {
+      "currency": "token",
+      "cost": 226
+    },
+    "201050170": {
+      "currency": "token",
+      "cost": 1019
+    },
+    "201060356": {
+      "currency": "token",
+      "cost": 133
+    },
+    "201030215": {
+      "currency": "koen",
+      "cost": 11697
+    },
+    "201030680": {
+      "currency": "koen",
+      "cost": 1492
+    },
+    "201050173": {
+      "currency": "koen",
+      "cost": 8078
+    },
+    "201070273": {
+      "currency": "koen",
+      "cost": 5560
+    },
+    "201130003": {
+      "currency": "koen",
+      "cost": 2431
+    },
+    "201030678": {
+      "currency": "koen",
+      "cost": 99
+    },
+    "201030679": {
+      "currency": "koen",
+      "cost": 99
+    },
+    "201020051": {
+      "currency": "token",
+      "cost": 335
+    },
+    "201040573": {
+      "currency": "token",
+      "cost": 357
+    },
+    "201030683": {
+      "currency": "token",
+      "cost": 93
+    },
+    "201050187": {
+      "currency": "token",
+      "cost": 226
+    },
+    "201100071": {
+      "currency": "token",
+      "cost": 337
+    },
+    "201110108": {
+      "currency": "token",
+      "cost": 490
+    },
+    "201150024": {
+      "currency": "token",
+      "cost": 133
+    },
+    "201040561": {
+      "currency": "koen",
+      "cost": 3349
+    },
+    "201050177": {
+      "currency": "koen",
+      "cost": 1013
+    },
+    "201080142": {
+      "currency": "koen",
+      "cost": 2219
+    },
+    "201110099": {
+      "currency": "koen",
+      "cost": 2248
+    },
+    "201030317": {
+      "currency": "koen",
+      "cost": 12805
+    },
+    "201050194": {
+      "currency": "koen",
+      "cost": 5640
+    },
+    "202010009": {
+      "currency": "koen",
+      "cost": 2589
+    },
+    "202030009": {
+      "currency": "koen",
+      "cost": 2543
+    },
+    "201040424": {
+      "currency": "token",
+      "cost": 327
+    },
+    "201040423": {
+      "currency": "token",
+      "cost": 234
+    },
+    "201030217": {
+      "currency": "token",
+      "cost": 971
+    },
+    "201030690": {
+      "currency": "token",
+      "cost": 696
+    },
+    "201050207": {
+      "currency": "token",
+      "cost": 236
+    },
+    "201070159": {
+      "currency": "token",
+      "cost": 1114
+    },
+    "201070327": {
+      "currency": "token",
+      "cost": 232
+    },
+    "201080167": {
+      "currency": "token",
+      "cost": 363
+    },
+    "201080168": {
+      "currency": "token",
+      "cost": 392
+    },
+    "201040425": {
+      "currency": "token",
+      "cost": 325
+    },
+    "201040602": {
+      "currency": "token",
+      "cost": 233
+    },
+    "201080169": {
+      "currency": "token",
+      "cost": 351
+    },
+    "201080170": {
+      "currency": "token",
+      "cost": 390
+    }
+  }
+}

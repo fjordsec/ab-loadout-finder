@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>AB Loadout Forge — Budget Optimizer &amp; Gunsmith</title>
+  <meta name="description" content="Exact Pareto budget loadout optimizer, interactive gunsmith, live market pricing, and serverless URL sharing for Arena Breakout Mobile.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" id="brand-icon"></span>
+        <div class="brand-text">
+          <h1>AB Loadout Forge</h1>
+          <p class="brand-sub">Arena Breakout Mobile Pareto Optimizer &amp; Gunsmith</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <button type="button" id="rodriguez-pill" class="status-pill status-pill--accent" hidden aria-haspopup="dialog">
+          <span class="pill-icon" id="rodriguez-icon"></span>
+          <span id="rodriguez-pill-text">Rodriguez: loading…</span>
+        </button>
+
+        <div class="price-bar" role="group" aria-label="Live market price controls">
+          <span class="price-dot" id="price-dot" aria-hidden="true"></span>
+          <span id="price-status-text" class="price-status-text">Loading catalogs…</span>
+          <label class="sr-only" for="price-field-select">Price source field</label>
+          <select id="price-field-select" class="compact-select" title="Market price metric">
+            <option value="real_avg_price" selected>Real Avg</option>
+            <option value="avg_price">Avg</option>
+            <option value="standard_price">Std</option>
+          </select>
+          <button type="button" id="refresh-prices-btn" class="icon-btn" title="Refresh live prices from GitHub">
+            <span id="refresh-icon"></span>
+            <span class="btn-label">Refresh</span>
+          </button>
+        </div>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Switch light / dark theme">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="tabs-shell">
+      <div class="tablist-row">
+        <div class="tablist" role="tablist" aria-label="Loadout Forge workspace">
+          <button type="button" role="tab" id="tab-finder" class="tab-btn" aria-selected="true" tabindex="0">
+            <span class="tab-icon" id="tab-finder-icon"></span>
+            <span>Loadout Finder</span>
+          </button>
+          <button type="button" role="tab" id="tab-builder" class="tab-btn" aria-selected="false" tabindex="-1">
+            <span class="tab-icon" id="tab-builder-icon"></span>
+            <span>Loadout Builder</span>
+          </button>
+        </div>
+
+        <div class="tablist-actions">
+          <button type="button" id="share-current-btn" class="btn btn--secondary">
+            <span id="share-current-icon"></span>
+            <span>Copy Share Link</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LOADOUT FINDER -->
+      <section role="tabpanel" id="panel-finder" aria-labelledby="tab-finder">
+        <div class="panel-body finder-layout">
+          <aside class="controls-card" aria-label="Optimizer filters">
+            <form id="finder-form" class="finder-form" novalidate>
+              <div class="control-group">
+                <div class="label-row">
+                  <label for="budget-input">Max Budget (Koen)</label>
+                  <output id="budget-output" for="budget-range" class="mono-val">60,000</output>
+                </div>
+                <div class="budget-inputs">
+                  <input type="range" id="budget-range" min="15000" max="400000" step="5000" value="60000">
+                  <input type="number" id="budget-input" min="5000" max="5000000" step="1000" value="60000" inputmode="numeric">
+                </div>
+                <div class="chip-row" role="group" aria-label="Quick budget presets">
+                  <button type="button" class="chip" data-budget="40000">40k</button>
+                  <button type="button" class="chip" data-budget="60000">60k</button>
+                  <button type="button" class="chip" data-budget="100000">100k</button>
+                  <button type="button" class="chip" data-budget="150000">150k</button>
+                  <button type="button" class="chip" data-budget="250000">250k</button>
+                </div>
+              </div>
+
+              <div class="control-grid-2">
+                <div class="control-group">
+                  <label for="ammo-tier-select">Ammo Tier</label>
+                  <select id="ammo-tier-select">
+                    <option value="1">T1+ Pen</option>
+                    <option value="2">T2+ Pen</option>
+                    <option value="3">T3+ Pen</option>
+                    <option value="4" selected>T4+ Pen</option>
+                    <option value="5">T5+ Pen</option>
+                    <option value="6">T6+ Pen</option>
+                    <option value="leg">Leg-Meta (Flesh DPS)</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label for="rounds-input">Ammo Rounds</label>
+                  <input type="number" id="rounds-input" min="0" max="600" step="10" value="90" inputmode="numeric">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label id="optic-presets-label">Optic Requirement</label>
+                <div class="chip-row" id="optic-preset-chips" role="radiogroup" aria-labelledby="optic-presets-label">
+                  <button type="button" role="radio" aria-checked="true" class="chip chip--active" data-optic="none">Optional</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="any">Any</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="1x">1x</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="2x">1.5x-2x</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="mid">3x-4x</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="lpvo">LPVO</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="sniper">10x+</button>
+                  <button type="button" role="radio" aria-checked="false" class="chip" data-optic="thermal">Thermal</button>
+                </div>
+                <label class="sub-label" for="specific-optic-select">Or pick a specific optic</label>
+                <select id="specific-optic-select">
+                  <option value="">— Use preset above —</option>
+                </select>
+              </div>
+
+              <div class="control-grid-2">
+                <div class="control-group">
+                  <label for="weapon-class-select">Weapon Class</label>
+                  <select id="weapon-class-select">
+                    <option value="">All Classes</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label for="sort-select">Rank By</label>
+                  <select id="sort-select">
+                    <option value="combat" selected>Combat Score</option>
+                    <option value="value">Value (per 10k Koen)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label for="weapon-filter-input">Weapon Name Filter</label>
+                <input type="search" id="weapon-filter-input" placeholder="e.g. M4A1, P90, SCAR-HAMR, Crossbow">
+              </div>
+
+              <div class="toggle-grid">
+                <label class="check-label">
+                  <input type="checkbox" id="suppressor-check">
+                  <span>Suppressed</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="full-auto-check">
+                  <span>Full-Auto</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="rodriguez-check" checked>
+                  <span>Rodriguez Vendor</span>
+                </label>
+                <label class="check-label">
+                  <input type="checkbox" id="kit-check">
+                  <span>Include Raid Gear</span>
+                </label>
+              </div>
+
+              <fieldset id="kit-fieldset" class="sub-fieldset" hidden>
+                <legend>Raid Gear Kit</legend>
+                <div class="control-grid-2">
+                  <div class="control-group">
+                    <label for="armor-tier-select">Armor Tier</label>
+                    <select id="armor-tier-select">
+                      <option value="0">None</option>
+                      <option value="1">T1</option>
+                      <option value="2">T2</option>
+                      <option value="3">T3</option>
+                      <option value="4" selected>T4</option>
+                      <option value="5">T5</option>
+                      <option value="6">T6</option>
+                    </select>
+                  </div>
+                  <div class="control-group">
+                    <label for="helmet-tier-select">Helmet Tier</label>
+                    <select id="helmet-tier-select">
+                      <option value="0">None</option>
+                      <option value="1">T1</option>
+                      <option value="2">T2</option>
+                      <option value="3">T3</option>
+                      <option value="4" selected>T4</option>
+                      <option value="5">T5</option>
+                      <option value="6">T6</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="control-grid-2">
+                  <div class="control-group">
+                    <label for="min-sound-select">Min Headset</label>
+                    <select id="min-sound-select">
+                      <option value="0">Any</option>
+                      <option value="0.2" selected>Com1 / SH12 (+0.20)</option>
+                      <option value="0.35">M32 / Z038 (+0.35)</option>
+                      <option value="0.5">GS2 (+0.50)</option>
+                    </select>
+                  </div>
+                  <div class="control-group">
+                    <label for="bag-slots-input">Bag / Rig Slots</label>
+                    <div class="inline-pair">
+                      <input type="number" id="bag-slots-input" min="0" max="40" value="16" title="Min backpack slots (0=none)" aria-label="Min backpack slots">
+                      <input type="number" id="rig-slots-input" min="0" max="30" value="10" title="Min chest rig slots" aria-label="Min chest rig slots">
+                    </div>
+                  </div>
+                </div>
+                <div class="toggle-grid">
+                  <label class="check-label">
+                    <input type="checkbox" id="headset-check" checked>
+                    <span>Headset</span>
+                  </label>
+                  <label class="check-label">
+                    <input type="checkbox" id="visor-check">
+                    <span>Face Visor</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <details class="advanced-details">
+                <summary>Advanced Constraints</summary>
+                <div class="advanced-inner">
+                  <div class="control-grid-2">
+                    <div class="control-group">
+                      <label for="min-ergo-input">Min Ergo</label>
+                      <input type="number" id="min-ergo-input" min="0" max="100" step="5" value="0">
+                    </div>
+                    <div class="control-group">
+                      <label for="ergo-weight-input">Ergo Weight</label>
+                      <input type="number" id="ergo-weight-input" min="0" max="1" step="0.05" value="0.35">
+                    </div>
+                  </div>
+                  <div class="toggle-grid">
+                    <label class="check-label">
+                      <input type="checkbox" id="launchers-check">
+                      <span>RPG / T11 Launchers</span>
+                    </label>
+                    <label class="check-label">
+                      <input type="checkbox" id="offshelf-check">
+                      <span>Off-Shelf / Vaulted</span>
+                    </label>
+                  </div>
+                </div>
+              </details>
+            </form>
+          </aside>
+
+          <div class="results-column">
+            <section id="kit-summary-card" class="kit-card" hidden aria-label="Optimal raid gear kit"></section>
+
+            <div class="results-header">
+              <div class="results-meta">
+                <h2 id="results-heading">Top Budget Loadouts</h2>
+                <span id="results-subtitle" class="muted"></span>
+              </div>
+              <div class="results-actions">
+                <label class="check-label check-label--compact">
+                  <input type="checkbox" id="diff-only-check">
+                  <span>Show swaps only</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="finder-alert" class="alert-box" hidden role="alert"></div>
+
+            <div tabindex="0" role="region" aria-labelledby="results-table-caption" class="table-wrapper">
+              <table class="results-table" id="results-table">
+                <caption id="results-table-caption" class="sr-only">Optimized budget weapon loadouts ranked by score</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Weapon</th>
+                    <th scope="col" class="num">Total</th>
+                    <th scope="col" class="num">Gun</th>
+                    <th scope="col" class="num">Ammo</th>
+                    <th scope="col" class="num">RPM</th>
+                    <th scope="col" class="num">VRec</th>
+                    <th scope="col" class="num">HRec</th>
+                    <th scope="col" class="num">Ergo</th>
+                    <th scope="col" class="num">DPS</th>
+                    <th scope="col">Optic</th>
+                    <th scope="col">Ammo</th>
+                  </tr>
+                </thead>
+                <tbody id="results-tbody"></tbody>
+              </table>
+            </div>
+
+            <section id="selected-build-detail" class="detail-card" hidden aria-label="Selected loadout breakdown"></section>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: INTERACTIVE LOADOUT BUILDER -->
+      <section role="tabpanel" id="panel-builder" aria-labelledby="tab-builder" hidden>
+        <div class="panel-body builder-layout">
+          <div class="builder-top-bar">
+            <div class="control-group builder-weapon-picker">
+              <label for="builder-weapon-select">Weapon Platform</label>
+              <select id="builder-weapon-select"></select>
+            </div>
+            <div class="control-group builder-title-input">
+              <label for="builder-name-input">Build Label (optional for share link)</label>
+              <input type="text" id="builder-name-input" maxlength="60" placeholder="e.g. Budget Farm 1x/6x M4">
+            </div>
+            <div class="builder-toolbar-actions">
+              <button type="button" id="builder-stock-btn" class="btn btn--ghost">Load Stock</button>
+              <button type="button" id="builder-optimize-btn" class="btn btn--primary">
+                <span id="builder-opt-icon"></span>
+                <span>Auto-Optimize</span>
+              </button>
+              <button type="button" id="builder-copy-text-btn" class="btn btn--secondary">
+                <span id="builder-copy-icon"></span>
+                <span>Copy Text</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="builder-grid">
+            <div class="builder-sockets-col">
+              <div class="section-bar">
+                <h2>Weapon Sockets &amp; Attachments</h2>
+                <label class="check-label check-label--compact">
+                  <input type="checkbox" id="builder-offshelf-check">
+                  <span>Show off-shelf parts</span>
+                </label>
+              </div>
+              <div id="builder-sockets-list" class="sockets-list"></div>
+
+              <div class="section-bar section-bar--spaced">
+                <h2>Ammo &amp; Raid Gear</h2>
+              </div>
+              <div class="builder-ammo-gear">
+                <div class="control-grid-2">
+                  <div class="control-group">
+                    <label for="builder-ammo-select">Ammunition</label>
+                    <select id="builder-ammo-select"></select>
+                  </div>
+                  <div class="control-group">
+                    <label for="builder-rounds-input">Rounds</label>
+                    <input type="number" id="builder-rounds-input" min="0" max="600" step="10" value="90">
+                  </div>
+                </div>
+                <div class="gear-select-grid" id="builder-gear-grid"></div>
+              </div>
+            </div>
+
+            <aside class="builder-summary-col" aria-label="Live build summary">
+              <div class="summary-card" id="builder-summary-card"></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Client-side Pareto solver powered by live market prices from <code>fjordsec/ab-market-prices</code>. Zero backend; build links encode item IDs directly in the URL.</p>
+    <p class="footer-disclaimer">Unofficial, non-commercial community tool. Not affiliated with, endorsed by, or connected to MoreFun Studios, Level Infinite, or Proxima Beta. All game names and trademarks belong to their respective owners.</p>
+  </footer>
+
+  <!-- Native modal dialog with declarative light-dismiss (closedby="any") -->
+  <dialog id="rodriguez-dialog" class="modal-dialog" closedby="any" aria-labelledby="rodriguez-dialog-title">
+    <div class="dialog-header">
+      <h1 id="rodriguez-dialog-title">Rodriguez Season Token Conversion</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Close dialog" autofocus>
+          <span id="rodriguez-close-icon"></span>
+        </button>
+      </form>
+    </div>
+    <p class="dialog-lead">Rodriguez trades boss items for Season Tokens (<code>403050005</code>). Token-priced items are converted using the cheapest live market exchange below.</p>
+    <div tabindex="0" role="region" aria-label="Season Token exchange rates" class="table-wrapper table-wrapper--compact">
+      <table class="compact-table" id="rodriguez-rates-table">
+        <thead>
+          <tr>
+            <th scope="col">Boss Item</th>
+            <th scope="col" class="num">Market Price</th>
+            <th scope="col" class="num">Gives Tokens</th>
+            <th scope="col" class="num">Koen / Token</th>
+          </tr>
+        </thead>
+        <tbody id="rodriguez-rates-tbody"></tbody>
+      </table>
+    </div>
+    <div class="dialog-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn--secondary">Close</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
